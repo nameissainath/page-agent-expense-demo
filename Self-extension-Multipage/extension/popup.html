@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  body { width: 360px; margin: 0; background: #14121f; color: #e7e5f4;
+    font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  header { display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+    border-bottom: 1px solid #3b3654; font-weight: 700; color: #c4b5fd; }
+  header .pill { margin-left: auto; font-size: 11px; font-weight: 600;
+    padding: 2px 8px; border-radius: 999px; background: #2a2740; }
+  .pill.running { background: #4c1d95; color: #ddd6fe; }
+  .pill.done { background: #064e3b; color: #6ee7b7; }
+  .pill.failed, .pill.stopped { background: #7f1d1d; color: #fecaca; }
+  .body { padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }
+  input, textarea { width: 100%; box-sizing: border-box; background: #1e1b2e; color: #e7e5f4;
+    border: 1px solid #3b3654; border-radius: 6px; padding: 7px 8px; font: inherit; }
+  textarea { min-height: 88px; resize: vertical; }
+  .row { display: flex; gap: 6px; } .row > * { flex: 1; }
+  button { background: #6d28d9; color: #fff; border: 0; border-radius: 6px;
+    padding: 9px 10px; font: inherit; font-weight: 700; cursor: pointer; }
+  button.ghost { background: #2a2740; flex: 0 0 auto; }
+  button:disabled { opacity: .5; cursor: default; }
+  .log { height: 150px; overflow: auto; background: #0d0b16; border-radius: 6px;
+    padding: 8px; white-space: pre-wrap; word-break: break-word; }
+  .log .agent { color: #c4b5fd; } .log .page { color: #93c5fd; }
+  .log .system { color: #8b87a3; }
+  .hint { color: #8b87a3; font-size: 11px; }
+</style>
+</head>
+<body>
+  <header>⚡ My Page Agent <span class="hint">(self-built)</span><span class="pill" id="pill">idle</span></header>
+  <div class="body">
+    <div class="row">
+      <input id="base" placeholder="LLM baseURL" />
+      <input id="model" placeholder="model" />
+    </div>
+    <input id="key" type="password" placeholder="LLM API key (demo only — proxy in production)" />
+    <textarea id="task"></textarea>
+    <div class="row">
+      <button id="start">▶ Start task on this tab</button>
+      <button id="stop" class="ghost">■ Stop</button>
+    </div>
+    <div class="log" id="log">no task yet.</div>
+    <div class="hint">State lives in the background worker → survives every page navigation. Close this popup freely; reopen to see live progress.</div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

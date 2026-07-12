@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FinFlow — Step 1: Employee Info</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="dot"></span> FinFlow Expense Portal <small>· multi-page demo</small></div>
+
+  <div class="steps">
+    <div class="step active">Step 1 — Employee Info</div>
+    <div class="step">Step 2 — Expense Details</div>
+  </div>
+
+  <div class="card">
+    <h1>Employee information</h1>
+    <p class="sub">This is a real separate page. Clicking Next performs a full browser navigation to page2.html — exactly the situation that breaks a plain in-page agent.</p>
+
+    <form id="empForm" class="grid">
+      <div>
+        <label for="fullName">Full Name</label>
+        <input id="fullName" name="fullName" type="text" required placeholder="e.g. John Smith" />
+      </div>
+      <div>
+        <label for="employeeId">Employee ID</label>
+        <input id="employeeId" name="employeeId" type="text" required placeholder="e.g. EMP-2048" />
+      </div>
+      <div>
+        <label for="email">Work Email</label>
+        <input id="email" name="email" type="email" required placeholder="name@company.com" />
+      </div>
+      <div>
+        <label for="department">Department</label>
+        <select id="department" name="department" required>
+          <option value="">Select…</option>
+          <option>Engineering</option>
+          <option>Finance</option>
+          <option>Sales</option>
+          <option>HR</option>
+        </select>
+      </div>
+      <div class="actions full">
+        <button class="primary" type="submit">Next: Expense Details →</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Save step-1 data and NAVIGATE to a different html file (true multi-page).
+  document.getElementById('empForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target).entries());
+    sessionStorage.setItem('finflow.step1', JSON.stringify(data));
+    location.href = 'page2.html';
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FinFlow — Step 2: Expense Details</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="dot"></span> FinFlow Expense Portal <small>· multi-page demo</small></div>
+
+  <div class="steps">
+    <div class="step done">Step 1 — Employee Info ✓</div>
+    <div class="step active">Step 2 — Expense Details</div>
+  </div>
+
+  <div class="card" id="formCard">
+    <h1>Expense details</h1>
+    <p class="sub">The agent arrived here after a full page navigation. Its memory of Step 1 lives in the extension, not in this page.</p>
+
+    <form id="expForm" class="grid">
+      <div>
+        <label for="amount">Amount (USD)</label>
+        <input id="amount" name="amount" type="number" step="0.01" min="0" required placeholder="0.00" />
+      </div>
+      <div>
+        <label for="category">Category</label>
+        <select id="category" name="category" required>
+          <option value="">Select…</option>
+          <option>Travel</option>
+          <option>Meals</option>
+          <option>Lodging</option>
+          <option>Software</option>
+          <option>Office Supplies</option>
+        </select>
+      </div>
+      <div>
+        <label for="expenseDate">Expense Date</label>
+        <input id="expenseDate" name="expenseDate" type="date" required />
+      </div>
+      <div class="check" style="align-self:end; padding-bottom:10px">
+        <input id="reimbursable" name="reimbursable" type="checkbox" />
+        <label for="reimbursable">Reimbursable</label>
+      </div>
+      <div class="full">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" required placeholder="What was this expense for?"></textarea>
+      </div>
+      <div class="actions full">
+        <a class="back" href="page1.html">← Back</a>
+        <button class="primary" type="submit">Submit Expense</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card hidden" id="successCard">
+    <div class="success">
+      <div class="badge">✓</div>
+      <h2 id="successTitle">Expense submitted successfully</h2>
+      <p>Both pages were completed. Summary of what was captured across the two pages:</p>
+      <div class="summary" id="summaryBox"></div>
+      <div class="actions" style="justify-content:center">
+        <a class="back" href="page1.html">Start a new expense</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('expForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const step1 = JSON.parse(sessionStorage.getItem('finflow.step1') || '{}');
+    const step2 = Object.fromEntries(new FormData(e.target).entries());
+    step2.reimbursable = document.getElementById('reimbursable').checked ? 'Yes' : 'No';
+
+    const rows = { ...step1, ...step2 };
+    document.getElementById('summaryBox').innerHTML = Object.entries(rows)
+      .map(([k, v]) => `<div><span>${k}</span><strong>${v}</strong></div>`).join('');
+
+    document.getElementById('formCard').classList.add('hidden');
+    document.getElementById('successCard').classList.remove('hidden');
+  });
+</script>
+
+</body>
+</html>

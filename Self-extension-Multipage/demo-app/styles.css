@@ -1,0 +1,89 @@
+/* FinFlow Expense Portal — demo styles */
+:root {
+  --ink: #101828;
+  --slate: #475467;
+  --line: #e4e7ec;
+  --bg: #f2f5f8;
+  --card: #ffffff;
+  --teal: #0f766e;
+  --teal-dark: #115e59;
+  --violet: #6d28d9;
+  --ok: #067647;
+  --radius: 12px;
+  font-size: 16px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 120px; }
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 700; letter-spacing: -0.01em; font-size: 1.05rem;
+}
+.brand .dot { width: 12px; height: 12px; border-radius: 3px; background: var(--teal); }
+.brand small { font-weight: 500; color: var(--slate); }
+
+/* step rail */
+.steps { display: flex; gap: 8px; margin: 28px 0 16px; }
+.step {
+  flex: 1; padding: 10px 14px; border-radius: 8px;
+  background: #e7ecf1; color: var(--slate); font-size: 0.85rem; font-weight: 600;
+}
+.step.active { background: var(--teal); color: #fff; }
+.step.done { background: #d1e7e4; color: var(--teal-dark); }
+
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 28px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+.card h1 { margin: 0 0 4px; font-size: 1.35rem; letter-spacing: -0.02em; }
+.card p.sub { margin: 0 0 24px; color: var(--slate); font-size: 0.92rem; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+.grid .full { grid-column: 1 / -1; }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+
+label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+input, select, textarea {
+  width: 100%; padding: 10px 12px; font: inherit; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px; background: #fff;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--teal); outline-offset: 1px; border-color: var(--teal);
+}
+textarea { resize: vertical; min-height: 84px; }
+.check { display: flex; align-items: center; gap: 10px; }
+.check input { width: auto; }
+.check label { margin: 0; font-weight: 500; }
+
+.actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 26px; }
+button.primary {
+  background: var(--teal); color: #fff; border: 0; border-radius: 8px;
+  padding: 11px 20px; font: inherit; font-weight: 600; cursor: pointer;
+}
+button.primary:hover { background: var(--teal-dark); }
+a.back { color: var(--slate); font-size: 0.9rem; align-self: center; text-decoration: none; }
+a.back:hover { color: var(--ink); }
+
+/* success view */
+.success { text-align: center; padding: 20px 0; }
+.success .badge {
+  width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 14px;
+  background: #d1fadf; color: var(--ok); display: flex; align-items: center;
+  justify-content: center; font-size: 1.6rem;
+}
+.success h2 { margin: 0 0 6px; }
+.success p { color: var(--slate); margin: 0 0 18px; }
+.summary {
+  text-align: left; background: #f8fafb; border: 1px solid var(--line);
+  border-radius: 8px; padding: 16px 18px; font-size: 0.9rem;
+}
+.summary div { display: flex; justify-content: space-between; padding: 4px 0; }
+.summary span:first-child { color: var(--slate); }
+.hidden { display: none !important; }

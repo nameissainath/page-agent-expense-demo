@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinFlow — AI Expense Portal</title>
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --bg2: #111827;
+      --surface: #151d2e;
+      --surface2: #1a2336;
+      --border: rgba(255,255,255,0.08);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent2: #8b5cf6;
+      --cyan: #22d3ee;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --pink: #f472b6;
+      --radius: 14px;
+      --glow: 0 0 40px rgba(99, 102, 241, 0.15);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(99,102,241,0.18), transparent),
+        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(139,92,246,0.12), transparent),
+        radial-gradient(ellipse 50% 30% at 50% 100%, rgba(34,211,238,0.08), transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top nav */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 28px;
+      background: rgba(11, 15, 26, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 4px 16px rgba(99,102,241,0.4);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .live-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: var(--green);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Layout */
+    .layout {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      min-height: calc(100vh - 65px);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      padding: 24px 20px 40px;
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      background: rgba(17, 24, 39, 0.5);
+    }
+
+    .sidebar-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .demo-box {
+      background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(139,92,246,0.1));
+      border: 1px solid rgba(99,102,241,0.25);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+
+    .demo-box h2 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      background: linear-gradient(90deg, #a5b4fc, #c4b5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .demo-box p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .flow-step {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+
+    .flow-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .prompt-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prompt-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(99,102,241,0.08), transparent);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .prompt-card:hover {
+      border-color: rgba(99,102,241,0.4);
+      transform: translateY(-1px);
+      box-shadow: var(--glow);
+    }
+
+    .prompt-card:hover::before { opacity: 1; }
+
+    .prompt-card.copied {
+      border-color: var(--green);
+      box-shadow: 0 0 20px rgba(52,211,153,0.2);
+    }
+
+    .prompt-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      margin-bottom: 5px;
+    }
+
+    .prompt-card.hero .prompt-tag { color: var(--amber); }
+
+    .prompt-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .prompt-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .copy-hint {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .config-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+
+    .config-box h3 {
+      margin: 0 0 10px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+    }
+
+    .config-box label span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .config-box input, .config-box select {
+      width: 100%;
+      padding: 8px 10px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+    }
+
+    .btn-connect {
+      width: 100%;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      border: none;
+      padding: 9px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-connect:hover { opacity: 0.9; }
+
+    .config-status {
+      margin-top: 8px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .config-status.ok { color: var(--green); }
+    .config-status.err { color: #f87171; }
+
+    /* Main */
+    .main {
+      padding: 24px 28px 120px;
+      overflow-y: auto;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .page-header h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .page-header p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .stat-card.accent .stat-value { color: var(--cyan); }
+    .stat-card.green .stat-value { color: var(--green); }
+    .stat-card.amber .stat-value { color: var(--amber); }
+
+    /* Progress + activity */
+    .status-row {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .progress-card, .activity-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .progress-header span {
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .progress-pct {
+      font-size: 0.82rem;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .progress-status {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .activity-card h3 {
+      margin: 0 0 10px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .activity-feed {
+      max-height: 80px;
+      overflow-y: auto;
+      font-size: 0.78rem;
+    }
+
+    .activity-item {
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+      color: #cbd5e1;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .activity-item:last-child { border-bottom: none; }
+    .activity-item .time { color: var(--muted); margin-right: 6px; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Form */
+    .form-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--glow);
+      overflow: hidden;
+    }
+
+    .form-body { padding: 24px 28px; }
+
+    fieldset {
+      border: none;
+      padding: 0;
+      margin: 0 0 26px;
+    }
+
+    legend {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent2);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    legend::before {
+      content: "";
+      width: 3px;
+      height: 14px;
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+    }
+
+    label { display: block; margin-top: 12px; }
+
+    label span {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 13px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input::placeholder, textarea::placeholder { color: #475569; }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: rgba(99,102,241,0.6);
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+    }
+
+    input.filled, select.filled, textarea.filled {
+      border-color: rgba(52,211,153,0.4);
+      background: rgba(52,211,153,0.04);
+    }
+
+    select option { background: var(--bg2); }
+    textarea { min-height: 72px; resize: vertical; }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .row label { margin-top: 0; }
+    .row label:first-child { margin-top: 12px; }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .chip-group label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 0;
+      padding: 8px 14px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .chip-group label:has(input:checked) {
+      border-color: var(--accent);
+      background: rgba(99,102,241,0.12);
+    }
+
+    .chip-group input { width: auto; }
+
+    .submit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    .submit-note { font-size: 0.8rem; color: var(--muted); }
+
+    .btn-submit {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(99,102,241,0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 28px rgba(99,102,241,0.45);
+    }
+
+    #result {
+      margin: 18px 28px 24px;
+      padding: 14px 18px;
+      background: rgba(52,211,153,0.1);
+      border: 1px solid rgba(52,211,153,0.3);
+      border-radius: 10px;
+      color: var(--green);
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    #result.visible { display: block; }
+
+    .empty-state {
+      text-align: center;
+      padding: 6px 0 14px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .empty-state strong { color: var(--cyan); }
+
+    @media (max-width: 1200px) {
+      .layout { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .status-row { grid-template-columns: 1fr; }
+      .row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">
+      <div class="brand-icon">FF</div>
+      <div>
+        <h1>FinFlow</h1>
+        <span>Enterprise Finance Portal</span>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="live-pill" id="agentStatus"><span class="live-dot"></span> OpenAI Agent</div>
+      <div class="avatar">JS</div>
+    </div>
+  </nav>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="demo-box">
+        <h2>Page Agent + OpenAI</h2>
+        <p>Uses your OpenAI API key — not the free demo LLM. Enter key below, connect, then use the agent panel.</p>
+      </div>
+
+      <div class="config-box">
+        <h3>OpenAI Config</h3>
+        <label><span>API Key</span>
+          <input type="password" id="openaiKey" placeholder="sk-..." autocomplete="off" />
+        </label>
+        <label><span>Model</span>
+          <select id="openaiModel">
+            <option value="gpt-4o">gpt-4o</option>
+            <option value="gpt-4o-mini">gpt-4o-mini</option>
+            <option value="gpt-5.2" selected>gpt-5.2</option>
+          </select>
+        </label>
+        <button type="button" class="btn-connect" id="connectBtn">Connect OpenAI Agent</button>
+        <p class="config-status" id="configStatus">Local demo only — key stays in this browser session.</p>
+      </div>
+
+      <p class="sidebar-title">How to demo</p>
+      <div class="flow-step"><span class="flow-num">1</span><span>Show the empty form — real enterprise expense workflow</span></div>
+      <div class="flow-step"><span class="flow-num">2</span><span>Paste a prompt into the <strong>Page Agent panel</strong> (bottom-right)</span></div>
+      <div class="flow-step"><span class="flow-num">3</span><span>Watch fields fill in real time — progress bar updates live</span></div>
+      <div class="flow-step"><span class="flow-num">4</span><span>Form submits automatically — success banner appears</span></div>
+
+      <p class="sidebar-title" style="margin-top:24px">Test prompts — click to copy</p>
+
+      <div class="prompt-card hero" data-prompt="Fill the expense report with: Full Name John Smith, Employee ID EMP-2048, Email john.smith@company.com, Department Engineering, Manager Sarah Chen, Expense Date 2026-07-05, Project Code PRJ-204, Expense Type Hotel, Category Travel, Amount 342.50, Currency USD, Vendor Marriott Downtown, Description 2-night stay for client meeting in Austin, Payment Method Company Card, Priority High, Trip Type Domestic, check Reimbursable and Receipt attached, Approval Notes Client meeting approved by manager. Then submit the form.">
+        <div class="prompt-tag">★ Hero demo</div>
+        <div class="prompt-title">Full expense report</div>
+        <div class="prompt-desc">John Smith · Hotel · $342.50 · Engineering · auto-submit</div>
+      </div>
+
+      <div class="prompt-card" data-prompt="Fill name Priya Patel, employee ID EMP-1102, email priya@company.com, department Marketing, manager Priya Patel, expense date 2026-06-20, project PRJ-118, expense type Meals, category Food, amount 48.75, currency USD, vendor Starbucks, payment Personal Card, priority Normal, trip type International, check Reimbursable, description Team lunch with client, then submit.">
+        <div class="prompt-tag">Scenario 2</div>
+        <div class="prompt-title">Meals reimbursement</div>
+        <div class="prompt-desc">Marketing lunch · $48.75 · Starbucks · submit</div>
+      </div>
+
+      <div class="prompt-card" data-prompt="Set department Finance, expense type Taxi / Transport, category Travel, amount 22, currency INR, vendor Uber, priority Urgent, trip type Local, check Billable to client, description Airport pickup for CFO, payment Company Card, then submit.">
+        <div class="prompt-tag">Scenario 3</div>
+        <div class="prompt-title">Urgent transport</div>
+        <div class="prompt-desc">Uber · INR 22 · Urgent · billable to client</div>
+      </div>
+
+      <div class="prompt-card" data-prompt="Only fill the employee section: name Alex Lee, employee ID EMP-3301, email alex.lee@company.com, department Sales, manager Michael Ross. Do not submit.">
+        <div class="prompt-tag">Scenario 4</div>
+        <div class="prompt-title">Partial fill only</div>
+        <div class="prompt-desc">Employee section only — no submit</div>
+      </div>
+
+      <p class="copy-hint">Click card → paste in Page Agent → Enter</p>
+    </aside>
+
+    <main class="main">
+      <div class="page-header">
+        <div>
+          <h2>New Expense Report</h2>
+          <p>Submit reimbursement · Ref #EXP-2026-0847 · Status: <strong style="color:var(--amber)">Draft</strong></p>
+        </div>
+        <button type="button" class="btn-ghost" id="resetBtn">↺ Reset Form</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card accent">
+          <div class="stat-label">Form Progress</div>
+          <div class="stat-value" id="statProgress">0%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Fields Filled</div>
+          <div class="stat-value" id="statFields">0 / 18</div>
+        </div>
+        <div class="stat-card amber">
+          <div class="stat-label">Pending Reports</div>
+          <div class="stat-value">12</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-label">Approved This Month</div>
+          <div class="stat-value">$24.8k</div>
+        </div>
+      </div>
+
+      <div class="status-row">
+        <div class="progress-card">
+          <div class="progress-header">
+            <span>Real-time form completion</span>
+            <span class="progress-pct" id="progressPct">0%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <p class="progress-status" id="progressStatus">
+            <span class="empty-state">Waiting for AI agent — paste a prompt from the left panel</span>
+          </p>
+        </div>
+        <div class="activity-card">
+          <h3>Live activity</h3>
+          <div class="activity-feed" id="activityFeed">
+            <div class="activity-item"><span class="time">--:--</span> Ready for agent input</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-shell">
+        <form id="expense" class="form-body">
+          <fieldset>
+            <legend>Employee Details</legend>
+            <label><span>Full Name</span><input id="name" name="name" placeholder="e.g. John Smith" /></label>
+            <div class="row">
+              <label><span>Employee ID</span><input id="employeeId" name="employeeId" placeholder="EMP-1024" /></label>
+              <label><span>Email</span><input id="email" name="email" type="email" placeholder="john@company.com" /></label>
+            </div>
+            <div class="row">
+              <label><span>Department</span>
+                <select id="department" name="department">
+                  <option value="">Select department...</option>
+                  <option>Engineering</option>
+                  <option>Sales</option>
+                  <option>Marketing</option>
+                  <option>Finance</option>
+                  <option>HR</option>
+                </select>
+              </label>
+              <label><span>Manager</span>
+                <select id="manager" name="manager">
+                  <option value="">Select manager...</option>
+                  <option>Sarah Chen</option>
+                  <option>Michael Ross</option>
+                  <option>Priya Patel</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Expense Details</legend>
+            <div class="row">
+              <label><span>Expense Date</span><input id="expenseDate" name="expenseDate" type="date" /></label>
+              <label><span>Project Code</span><input id="projectCode" name="projectCode" placeholder="PRJ-204" /></label>
+            </div>
+            <label><span>Expense Type</span>
+              <select id="expenseType" name="expenseType">
+                <option value="">Select type...</option>
+                <option>Flight</option>
+                <option>Hotel</option>
+                <option>Meals</option>
+                <option>Taxi / Transport</option>
+                <option>Office Supplies</option>
+                <option>Client Entertainment</option>
+              </select>
+            </label>
+            <label><span>Category</span>
+              <select id="category" name="category">
+                <option value="">Select category...</option>
+                <option>Travel</option>
+                <option>Food</option>
+                <option>Office</option>
+                <option>Training</option>
+                <option>Software</option>
+              </select>
+            </label>
+            <div class="row">
+              <label><span>Amount</span><input id="amount" name="amount" type="number" min="0" step="0.01" placeholder="0.00" /></label>
+              <label><span>Currency</span>
+                <select id="currency" name="currency">
+                  <option value="">Select currency...</option>
+                  <option>USD</option>
+                  <option>EUR</option>
+                  <option>GBP</option>
+                  <option>INR</option>
+                </select>
+              </label>
+            </div>
+            <label><span>Vendor / Merchant</span><input id="vendor" name="vendor" placeholder="e.g. Marriott, Uber" /></label>
+            <label><span>Description</span><textarea id="description" name="description" placeholder="Brief description of the expense"></textarea></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Payment & Approval</legend>
+            <div class="row">
+              <label><span>Payment Method</span>
+                <select id="paymentMethod" name="paymentMethod">
+                  <option value="">Select method...</option>
+                  <option>Company Card</option>
+                  <option>Personal Card (Reimburse)</option>
+                  <option>Cash</option>
+                  <option>Bank Transfer</option>
+                </select>
+              </label>
+              <label><span>Priority</span>
+                <select id="priority" name="priority">
+                  <option value="">Select priority...</option>
+                  <option>Low</option>
+                  <option>Normal</option>
+                  <option>High</option>
+                  <option>Urgent</option>
+                </select>
+              </label>
+            </div>
+            <label><span>Trip Type</span>
+              <div class="chip-group">
+                <label><input type="radio" name="tripType" value="domestic" /> Domestic</label>
+                <label><input type="radio" name="tripType" value="international" /> International</label>
+                <label><input type="radio" name="tripType" value="local" /> Local</label>
+              </div>
+            </label>
+            <label><span>Options</span>
+              <div class="chip-group">
+                <label><input type="checkbox" id="reimbursable" name="reimbursable" /> Reimbursable</label>
+                <label><input type="checkbox" id="receiptAttached" name="receiptAttached" /> Receipt attached</label>
+                <label><input type="checkbox" id="billable" name="billable" /> Billable to client</label>
+              </div>
+            </label>
+            <label><span>Approval Notes</span><textarea id="notes" name="notes" placeholder="Any notes for the approver"></textarea></label>
+          </fieldset>
+
+          <div class="submit-row">
+            <span class="submit-note">18 fields · Approval workflow starts after submit</span>
+            <button type="submit" class="btn-submit" id="submit">Submit Expense Report</button>
+          </div>
+        </form>
+
+        <div id="result"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const form = document.getElementById('expense');
+    const result = document.getElementById('result');
+    const fields = [...form.querySelectorAll('input:not([type=radio]):not([type=checkbox]), select, textarea')];
+    const checkboxes = [...form.querySelectorAll('input[type=checkbox]')];
+    const radios = [...form.querySelectorAll('input[type=radio]')];
+    const totalFields = fields.length + 1; // +1 for radio group
+
+    const fieldLabels = {
+      name: 'Full Name', employeeId: 'Employee ID', email: 'Email',
+      department: 'Department', manager: 'Manager', expenseDate: 'Expense Date',
+      projectCode: 'Project Code', expenseType: 'Expense Type', category: 'Category',
+      amount: 'Amount', currency: 'Currency', vendor: 'Vendor',
+      description: 'Description', paymentMethod: 'Payment Method', priority: 'Priority',
+      notes: 'Approval Notes', reimbursable: 'Reimbursable',
+      receiptAttached: 'Receipt attached', billable: 'Billable to client', tripType: 'Trip Type'
+    };
+
+    const filledState = new Set();
+    let lastActivity = '';
+
+    function now() {
+      return new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+    }
+
+    function logActivity(msg) {
+      if (msg === lastActivity) return;
+      lastActivity = msg;
+      const feed = document.getElementById('activityFeed');
+      const item = document.createElement('div');
+      item.className = 'activity-item';
+      item.innerHTML = `<span class="time">${now()}</span> ${msg}`;
+      feed.insertBefore(item, feed.firstChild);
+      while (feed.children.length > 6) feed.removeChild(feed.lastChild);
+    }
+
+    function countFilled() {
+      let count = 0;
+      fields.forEach((el) => {
+        if (el.value && el.value.trim() !== '') count++;
+      });
+      if (checkboxes.some((c) => c.checked)) count++;
+      if (radios.some((r) => r.checked)) count++;
+      return count;
+    }
+
+    function updateProgress(source) {
+      const filled = countFilled();
+      const pct = Math.round((filled / totalFields) * 100);
+
+      document.getElementById('statProgress').textContent = pct + '%';
+      document.getElementById('statFields').textContent = filled + ' / ' + totalFields;
+      document.getElementById('progressPct').textContent = pct + '%';
+      document.getElementById('progressFill').style.width = pct + '%';
+
+      const status = document.getElementById('progressStatus');
+      if (pct === 0) {
+        status.innerHTML = '<span class="empty-state">Waiting for AI agent — paste a prompt from the left panel</span>';
+      } else if (pct < 100) {
+        status.textContent = `Agent is filling the form… ${filled} of ${totalFields} fields complete`;
+      } else {
+        status.innerHTML = '<strong style="color:var(--green)">✓ All fields complete — ready to submit</strong>';
+      }
+
+      fields.forEach((el) => {
+        el.classList.toggle('filled', el.value && el.value.trim() !== '');
+      });
+    }
+
+    function onFieldChange(el, label) {
+      const key = el.id || el.name;
+      if (!filledState.has(key)) {
+        filledState.add(key);
+        const val = el.type === 'checkbox' ? (el.checked ? 'checked' : '') :
+                    el.type === 'radio' ? (el.checked ? el.value : '') : el.value;
+        if (val) logActivity(`Filled <strong>${label}</strong>`);
+      }
+      updateProgress();
+    }
+
+    fields.forEach((el) => {
+      const label = fieldLabels[el.id] || el.name;
+      el.addEventListener('input', () => onFieldChange(el, label));
+      el.addEventListener('change', () => onFieldChange(el, label));
+    });
+
+    checkboxes.forEach((el) => {
+      el.addEventListener('change', () => onFieldChange(el, fieldLabels[el.id]));
+    });
+
+    radios.forEach((el) => {
+      el.addEventListener('change', () => onFieldChange(el, fieldLabels.tripType));
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const employeeId = document.getElementById('employeeId').value;
+      const expenseType = document.getElementById('expenseType').value;
+      const amount = document.getElementById('amount').value;
+      const currency = document.getElementById('currency').value;
+      const vendor = document.getElementById('vendor').value;
+      const priority = document.getElementById('priority').value;
+
+      result.textContent = `✓ Expense submitted successfully — ${name} (${employeeId}) · ${expenseType} · ${currency} ${amount} · ${vendor} · Priority: ${priority}`;
+      result.classList.add('visible');
+      logActivity('<strong style="color:var(--green)">Form submitted successfully</strong>');
+      document.getElementById('progressStatus').innerHTML = '<strong style="color:var(--green)">✓ Submitted — awaiting manager approval</strong>';
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      form.reset();
+      result.classList.remove('visible');
+      result.textContent = '';
+      filledState.clear();
+      lastActivity = '';
+      fields.forEach((el) => el.classList.remove('filled'));
+      document.getElementById('activityFeed').innerHTML =
+        '<div class="activity-item"><span class="time">' + now() + '</span> Form reset — ready for next demo</div>';
+      updateProgress();
+    });
+
+    document.querySelectorAll('.prompt-card').forEach((card) => {
+      card.addEventListener('click', async () => {
+        const text = card.dataset.prompt;
+        try {
+          await navigator.clipboard.writeText(text);
+          document.querySelectorAll('.prompt-card').forEach((c) => c.classList.remove('copied'));
+          card.classList.add('copied');
+          logActivity('Prompt copied — paste in Page Agent panel');
+          const tag = card.querySelector('.prompt-tag');
+          const orig = tag.textContent;
+          tag.textContent = '✓ Copied!';
+          setTimeout(() => { card.classList.remove('copied'); tag.textContent = orig; }, 2000);
+        } catch {
+          prompt('Copy this prompt:', text);
+        }
+      });
+    });
+
+    updateProgress();
+  </script>
+
+  <!-- Page Agent library only — no free demo LLM (autoInit=false) -->
+  <script
+    id="page-agent-lib"
+    src="https://cdn.jsdelivr.net/npm/page-agent@1.11.0/dist/iife/page-agent.demo.js?autoInit=false&lang=en-US"
+    crossorigin="anonymous"
+  ></script>
+  <script>
+    const configStatus = document.getElementById('configStatus');
+    const agentStatus = document.getElementById('agentStatus');
+    const keyInput = document.getElementById('openaiKey');
+    const modelSelect = document.getElementById('openaiModel');
+
+    // Restore key from session (local demo only — never commit real keys)
+    const savedKey = sessionStorage.getItem('openai_api_key');
+    const savedModel = sessionStorage.getItem('openai_model');
+    if (savedKey) keyInput.value = savedKey;
+    if (savedModel) modelSelect.value = savedModel;
+
+    function setStatus(msg, type) {
+      configStatus.textContent = msg;
+      configStatus.className = 'config-status' + (type ? ' ' + type : '');
+    }
+
+    function initOpenAIAgent() {
+      if (!window.PageAgent) {
+        setStatus('Page Agent library still loading…', 'err');
+        return;
+      }
+
+      const apiKey = keyInput.value.trim();
+      const model = modelSelect.value;
+
+      if (!apiKey) {
+        setStatus('Enter your OpenAI API key first.', 'err');
+        return;
+      }
+
+      if (window.pageAgent) {
+        window.pageAgent.dispose();
+      }
+
+      window.pageAgent = new window.PageAgent({
+        baseURL: 'https://api.openai.com/v1',
+        apiKey: apiKey,
+        model: model,
+        language: 'en-US',
+      });
+
+      window.pageAgent.panel.show();
+
+      sessionStorage.setItem('openai_api_key', apiKey);
+      sessionStorage.setItem('openai_model', model);
+
+      setStatus(`Connected — ${model} via OpenAI`, 'ok');
+      agentStatus.innerHTML = '<span class="live-dot"></span> OpenAI Connected';
+      logActivity('OpenAI agent connected — paste a prompt in the panel');
+    }
+
+    document.getElementById('connectBtn').addEventListener('click', initOpenAIAgent);
+
+    document.getElementById('page-agent-lib').addEventListener('load', () => {
+      if (savedKey) initOpenAIAgent();
+      else setStatus('Enter API key and click Connect OpenAI Agent.');
+    });
+  </script>
+</body>
+</html>

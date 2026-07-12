@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "My Page Agent (self-built)",
+  "description": "Self-built clone of the Page Agent Ext pattern: an LLM 'brain' in the background service worker keeps multi-page form-filling tasks alive across real navigations.",
+  "version": "0.1.0",
+  "permissions": ["tabs", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "My Page Agent"
+  }
+}
